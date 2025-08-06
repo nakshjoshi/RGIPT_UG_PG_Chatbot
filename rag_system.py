@@ -10,7 +10,16 @@ class OrdinanceVectorStore:
     """Vector store optimized for ordinance documents with enhanced search capabilities."""
     
     def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
-        self.model = SentenceTransformer(model_name)
+        try:
+            # Initialize with explicit device handling for better compatibility
+            import torch
+            device = 'cpu'  # Force CPU to avoid device conflicts
+            self.model = SentenceTransformer(model_name, device=device)
+        except Exception as e:
+            print(f"Error initializing sentence transformer: {e}")
+            # Fallback to a simpler model if the main one fails
+            self.model = SentenceTransformer('all-MiniLM-L6-v2', device='cpu')
+        
         self.chunks = []
         self.embeddings = None
         self.index = None

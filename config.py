@@ -23,16 +23,16 @@ DEFAULT_K = 6  # Retrieve more chunks for comprehensive ordinance information
 
 # Sample Questions for the Ordinance Chatbot
 SAMPLE_QUESTIONS = [
-    "What are the eligibility criteria for UG admission?",
-    "What is the minimum CGPA requirement for PG programs?", 
-    "What are the examination rules and regulations?",
-    "What is the attendance requirement for students?",
-    "What are the disciplinary actions for academic misconduct?",
-    "What are the fee structure and refund policies?",
-    "What are the hostel rules and regulations?",
-    "What is the academic calendar and semester system?",
-    "What are the graduation requirements?",
-    "What are the research guidelines for PG students?"
+    "What is the minimum attendance percentage required for students?",
+    "What are the rules for semester examination and re-examination?", 
+    "What are the consequences of academic dishonesty or cheating?",
+    "What is the process for academic appeals and grievances?",
+    "What are the fee payment deadlines and late fee penalties?",
+    "What are the hostel allocation and disciplinary rules?",
+    "What is the procedure for withdrawal or rustication from the institute?",
+    "What are the academic progression and CGPA requirements?",
+    "What are the thesis submission guidelines for PG students?",
+    "What are the rules for semester registration and course enrollment?"
 ]
 
 # UI Configuration

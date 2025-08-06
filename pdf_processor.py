@@ -111,35 +111,33 @@ class OrdinancePDFProcessor:
         """Split text by sections, chapters, or articles."""
         sections = []
         
-        # Pattern to match section headers
-        section_patterns = [
-            r'\n(Article\s+\d+[^:\n]*):?\n',
-            r'\n(Chapter\s+\d+[^:\n]*):?\n',
-            r'\n(Section\s+\d+[^:\n]*):?\n',
-            r'\n(\d+\.\d+\.?[^:\n]*):?\n',
-            r'\n--- Page \d+ ---\n'
-        ]
-        
+        # Simplified pattern matching for ordinance documents
+        lines = text.split('\n')
         current_section = "Introduction"
         current_content = ""
         
-        lines = text.split('\n')
-        
         for line in lines:
+            line = line.strip()
+            
+            # Check if this line looks like a section header
             is_section_header = False
             
-            for pattern in section_patterns:
-                match = re.search(pattern, f'\n{line}\n')
-                if match:
-                    # Save previous section
-                    if current_content.strip():
-                        sections.append((current_section, current_content.strip()))
-                    
-                    # Start new section
-                    current_section = match.group(1) if match.group(1) else line.strip()
-                    current_content = ""
-                    is_section_header = True
-                    break
+            # Look for common section patterns
+            if (line.startswith('Article ') or 
+                line.startswith('Chapter ') or 
+                line.startswith('Section ') or
+                line.startswith('--- Page ') or
+                (len(line.split()) <= 6 and 
+                 any(word in line.upper() for word in ['ORDINANCE', 'REGULATION', 'RULE', 'POLICY', 'PROCEDURE']))):
+                
+                # Save previous section
+                if current_content.strip():
+                    sections.append((current_section, current_content.strip()))
+                
+                # Start new section
+                current_section = line if line else "Unknown Section"
+                current_content = ""
+                is_section_header = True
             
             if not is_section_header:
                 current_content += line + "\n"

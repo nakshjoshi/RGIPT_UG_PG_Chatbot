@@ -165,16 +165,6 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
-# Vector Store and Model Files
-vector_store/
-*.pkl
-*.index
-faiss_index
-embeddings/
-models/
-*.bin
-*.h5
-*.model
 
 # Logs
 logs/
