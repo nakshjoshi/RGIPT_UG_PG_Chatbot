@@ -42,6 +42,44 @@ st.markdown("""
         color: white !important;
     }
     
+    /* Enhanced sidebar toggle - make it more prominent and always accessible */
+    [data-testid="collapsedControl"] {
+        transition: all 0.3s ease !important;
+    }
+    
+    [data-testid="collapsedControl"]:hover {
+        transform: scale(1.05) !important;
+        box-shadow: 0 6px 20px rgba(111, 66, 193, 0.4) !important;
+    }
+    
+    /* Custom sidebar toggle button for better UX */
+    .custom-sidebar-toggle {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        z-index: 1001 !important;
+        background: linear-gradient(135deg, #6f42c1 0%, #563d7c 100%) !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 12px !important;
+        color: white !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3) !important;
+        transition: all 0.3s ease !important;
+        display: none !important;
+    }
+    
+    .custom-sidebar-toggle:hover {
+        transform: scale(1.05) !important;
+        box-shadow: 0 6px 20px rgba(111, 66, 193, 0.4) !important;
+    }
+    
+    /* Show custom toggle when sidebar is collapsed */
+    .stApp[data-layout="wide"] .custom-sidebar-toggle {
+        display: block !important;
+    }
+    
     /* Main app background */
     .main {
         background-color: #f8f9fa;
@@ -179,7 +217,7 @@ st.markdown("""
         box-shadow: 0 4px 15px rgba(111, 66, 193, 0.4);
     }
     
-    /* Enhanced chat input area - Natural positioning */
+    /* Enhanced chat input area - Full width with better styling */
     .stChatInput {
         position: sticky !important;
         bottom: 0 !important;
@@ -190,6 +228,8 @@ st.markdown("""
         padding: 15px !important;
         margin: 20px 0 !important;
         z-index: 100 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
     
     .stChatInput > div {
@@ -198,6 +238,7 @@ st.markdown("""
         display: flex !important;
         align-items: flex-end !important;
         gap: 10px !important;
+        width: 100% !important;
         max-width: 100% !important;
     }
     
@@ -206,6 +247,8 @@ st.markdown("""
         border-radius: 12px !important;
         flex: 1 !important;
         position: relative !important;
+        width: 100% !important;
+        max-width: calc(100% - 60px) !important;
     }
     
     .stChatInput > div > div > textarea {
@@ -218,6 +261,8 @@ st.markdown("""
         min-height: 50px !important;
         resize: none !important;
         transition: all 0.3s ease !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
     }
     
     .stChatInput > div > div > textarea:focus {
@@ -307,6 +352,11 @@ st.markdown("""
         .stChatInput {
             margin: 10px !important;
             padding: 10px !important;
+            width: calc(100% - 20px) !important;
+        }
+        
+        .stChatInput > div > div {
+            max-width: calc(100% - 50px) !important;
         }
         
         .stChatInput > div > div > textarea {
@@ -326,6 +376,13 @@ st.markdown("""
             top: 0.5rem !important;
             left: 0.5rem !important;
             padding: 6px !important;
+        }
+        
+        .custom-sidebar-toggle {
+            top: 0.5rem !important;
+            left: 0.5rem !important;
+            padding: 8px !important;
+            font-size: 14px !important;
         }
         
         .main-header {
@@ -481,6 +538,74 @@ def display_chat_message(role, content, sources=None, scope=None):
         """, unsafe_allow_html=True)
 
 def main():
+    # Add JavaScript for enhanced sidebar toggle functionality
+    st.markdown("""
+    <script>
+    // Enhanced sidebar toggle functionality
+    function addCustomSidebarToggle() {
+        // Remove existing custom toggle if present
+        const existingToggle = document.querySelector('.custom-sidebar-toggle');
+        if (existingToggle) {
+            existingToggle.remove();
+        }
+        
+        // Create custom toggle button
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'custom-sidebar-toggle';
+        toggleBtn.innerHTML = '☰';
+        toggleBtn.title = 'Open Sidebar';
+        
+        // Add click handler
+        toggleBtn.addEventListener('click', function() {
+            // Try to find and click the collapsed control button
+            const collapsedControl = document.querySelector('[data-testid="collapsedControl"] button');
+            if (collapsedControl) {
+                collapsedControl.click();
+                // Hide the custom toggle temporarily
+                toggleBtn.style.display = 'none';
+                setTimeout(() => {
+                    checkSidebarState();
+                }, 100);
+            }
+        });
+        
+        document.body.appendChild(toggleBtn);
+        
+        function checkSidebarState() {
+            const sidebar = document.querySelector('[data-testid="stSidebar"]');
+            const collapsedControl = document.querySelector('[data-testid="collapsedControl"]');
+            
+            if (collapsedControl && collapsedControl.style.display !== 'none') {
+                // Sidebar is collapsed, show custom toggle
+                toggleBtn.style.display = 'block';
+            } else {
+                // Sidebar is open, hide custom toggle
+                toggleBtn.style.display = 'none';
+            }
+        }
+        
+        // Monitor sidebar state changes
+        const observer = new MutationObserver(function(mutations) {
+            checkSidebarState();
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['style', 'class']
+        });
+        
+        // Initial check
+        checkSidebarState();
+    }
+    
+    // Initialize when DOM is ready
+    setTimeout(addCustomSidebarToggle, 500);
+    setTimeout(addCustomSidebarToggle, 1500);
+    </script>
+    """, unsafe_allow_html=True)
+    
     # Header
     st.markdown("""
     <div class="main-header">
@@ -489,6 +614,20 @@ def main():
         <p><em>Powered by Google Gemini 2.0 Flash & Advanced RAG Technology</em></p>
     </div>
     """, unsafe_allow_html=True)
+    
+    # Add a manual sidebar toggle button as backup
+    col1, col2, col3 = st.columns([1, 8, 1])
+    with col1:
+        if st.button("☰ Menu", help="Open/Close Sidebar", type="secondary"):
+            # This will be handled by JavaScript
+            st.markdown("""
+            <script>
+            const collapsedControl = document.querySelector('[data-testid="collapsedControl"] button');
+            if (collapsedControl) {
+                collapsedControl.click();
+            }
+            </script>
+            """, unsafe_allow_html=True)
     
     # Sidebar
     with st.sidebar:
@@ -558,8 +697,11 @@ def main():
     </div>
     """, unsafe_allow_html=True)
     
-    # Get user input from chat input or sample question
-    user_input = st.chat_input(config.CHAT_INPUT_PLACEHOLDER)
+    # Create a container for the chat input to ensure full width
+    chat_container = st.container()
+    with chat_container:
+        # Get user input from chat input or sample question
+        user_input = st.chat_input(config.CHAT_INPUT_PLACEHOLDER)
     
     # Handle sample question selection
     if 'current_question' in st.session_state:
