@@ -550,20 +550,21 @@ def main():
             message.get("scope")
         )
     
+    # Chat input with enhanced visibility (always show)
+    st.markdown("""
+    <div style="margin: 2rem 0; padding: 1rem; background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); border-radius: 15px; border: 2px solid #6f42c1; text-align: center;">
+        <h3 style="color: #4c1d95; margin: 0;">💬 Ask About RGIPT Ordinances</h3>
+        <p style="color: #4c1d95; margin: 0.5rem 0 0 0; font-size: 1rem;">Type your question about UG/PG rules, regulations, or academic policies ↓</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Get user input from chat input or sample question
+    user_input = st.chat_input(config.CHAT_INPUT_PLACEHOLDER)
+    
     # Handle sample question selection
     if 'current_question' in st.session_state:
         user_input = st.session_state.current_question
         del st.session_state.current_question
-    else:
-        # Chat input with enhanced visibility
-        st.markdown("""
-        <div style="margin: 2rem 0; padding: 1rem; background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); border-radius: 15px; border: 2px solid #6f42c1; text-align: center;">
-            <h3 style="color: #4c1d95; margin: 0;">💬 Ask About RGIPT Ordinances</h3>
-            <p style="color: #4c1d95; margin: 0.5rem 0 0 0; font-size: 1rem;">Type your question about UG/PG rules, regulations, or academic policies ↓</p>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        user_input = st.chat_input(config.CHAT_INPUT_PLACEHOLDER)
     
     if user_input:
         # Add user message to chat
